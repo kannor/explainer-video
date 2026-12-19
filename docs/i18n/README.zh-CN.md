@@ -161,15 +161,15 @@
 
 原生适配 **Claude Code**、**OpenAI Codex**、**Google Antigravity** 与 **Cursor**，无需配置任何付费生图或生视频 API Key。
 
-### 1. 发一句话交给编程 Agent 安装
+### 1. 设置本地引擎和 Skill
 
-复制以下内容直接发给你的 AI 助手：
+完成下方的手动设置后，请助手检查本地引擎：
 
 ```text
-帮我安装 https://github.com/doorlessai/explainer-video ，克隆仓库并执行 npm install，挂载 skills/explainer-video 后读取 SKILL.md。
+检查本地 explainer-video 引擎是否就绪。如果没有，请告诉我如何手动设置，不要安装软件或修改设置。
 ```
 
-或通过 [skills.sh](https://skills.sh) 在终端一行命令安装：
+如果只需安装 Skill（不含引擎），请自行运行 [skills.sh](https://skills.sh) CLI：
 
 ```bash
 npx skills add doorlessai/explainer-video
@@ -192,15 +192,20 @@ npx skills add doorlessai/explainer-video
 <details>
 <summary><b>手动命令行安装（Antigravity / Claude Code / Codex / Cursor）</b></summary>
 
+Review the engine source and lockfile at a full commit SHA you trust. Run setup yourself, not through the video workflow:
+
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+# Replace this placeholder with the full commit SHA you reviewed.
+REVIEWED_COMMIT="REPLACE_WITH_REVIEWED_COMMIT_SHA"
+git clone --no-checkout https://github.com/doorlessai/explainer-video.git \
+  && cd explainer-video \
+  && git switch --detach "$REVIEWED_COMMIT" \
+  && npm ci --ignore-scripts
+```
 
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
+After setup succeeds, run only the line for your agent if you want to change its local configuration:
 
+```bash
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -210,6 +215,8 @@ ln -s "$PWD/skills/explainer-video" ~/.claude/skills/explainer-video
 # OpenAI Codex / Cursor
 ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 ```
+
+If the skill was installed separately, give the agent the path to the prepared checkout as `EXPLAINER_ROOT`.
 
 </details>
 

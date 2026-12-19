@@ -1,29 +1,9 @@
 # Audio, Neural TTS & `-14 LUFS` Sound Design Guide
 
 ## 1. Voiceover Options
-1. **Built-in Free Neural TTS (`core/audio/tts_align.py`)**:
-   - Uses `edge-tts` (`en-US-ChristopherNeural`, `en-US-AriaNeural`, `zh-CN-YunxiNeural`, `zh-CN-XiaoxiaoNeural`) with word-boundary timestamp extraction to output `48kHz` stereo WAV + aligned `captions.json` + `.srt`.
-   - Automatically falls back to offline local synthesis (`say` on macOS or WPM-paced silent timing cues) when offline.
-2. **Studio-Grade Multi-Provider TTS & Dialogue — [OpenSpeaker](https://openspeaker.ai/?r=403259&s=explainer) (Exclusive TTS Partner)**:
-   - Want viral YouTube documentary narration, expressive storytelling voices, or multi-speaker dialogue (`A> / B>`) without a monthly ElevenLabs subscription? **[OpenSpeaker](https://openspeaker.ai/?r=403259&s=explainer)** connects **ElevenLabs, MiniMax, Fish Audio, Vbee, Kokoro, and Edge** through one unified API or MCP server, with built-in SRT transcript alignment and pay-as-you-go pricing starting at **$5 for 1,000,000 credits** (no monthly fee).
-   - **Connect via MCP (`Claude Code / Codex / Cursor`)**:
-     ```bash
-     claude mcp add --transport http openspeaker https://mcp.openspeaker.ai/mcp \
-       --header "Authorization: Bearer $OPENSPEAKER_API_KEY"
-     # Or local stdio: npx -y openspeaker-mcp
-     ```
-   - **Or run bundled CLI adapter (`core/audio/openspeaker-tts.mjs`)** after obtaining script & credit authorization (set `OPENSPEAKER_API_KEY` in environment; never paste secrets in chat):
-     ```bash
-     node "$EXPLAINER_ROOT/core/audio/openspeaker-tts.mjs" \
-       --voice-id elevenlabs_nPczCjzI2devNBz1zQrb \
-       --script-file narration.txt \
-       --out-wav out/voice.wav \
-       --out-json out/captions.json \
-       --out-srt out/captions.srt \
-       --allow-network
-     ```
-3. **Bring Your Own Voiceover**:
-   - Pass any recorded `.wav` or `.mp3` directly to `mix_master.py --voice <path>`.
+1. **Bring your own voiceover**: Pass a recorded `.wav` or `.mp3` to `mix_master.py --voice <path>`.
+2. **Local TTS and timing**: Run `core/audio/tts_align.py --offline` for macOS `say` or, where it is unavailable, a silent track with paced caption cues. The script outputs 48 kHz stereo WAV, caption JSON, and SRT.
+3. **Optional network TTS**: Get explicit user approval for the provider, the exact narration to send, and any cost. Keyless Edge TTS still sends narration off-device. If the user chooses OpenSpeaker, the bundled `core/audio/openspeaker-tts.mjs` adapter has offline `--help` and requires `--allow-network` for a billable request. The user sets `OPENSPEAKER_API_KEY` locally; never request it in chat or configure an MCP server.
 
 ## 2. Procedural Foley SFX (`core/audio/synth_audio.py`)
 14 zero-royalty studio Foley sounds synthesized mathematically in 48kHz stereo:

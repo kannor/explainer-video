@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * explainer-video · core/audio/openspeaker-tts.mjs
- * Exclusive Studio TTS & Multi-Speaker Dialogue Partner Adapter (OpenSpeaker v3).
+ * OpenSpeaker v3 TTS and multi-speaker dialogue adapter.
  * Outputs 48kHz stereo WAV + aligned captions.srt + captions.json ({ engine, voice, duration, cues, words })
  * directly compatible with core/audio/mix_master.py and core/build-film.mjs.
  */
@@ -10,8 +10,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
-export const OPENSPEAKER_SIGNUP_URL = "https://openspeaker.ai/?r=403259&s=explainer";
-export const OPENSPEAKER_MCP_HTTP_URL = "https://mcp.openspeaker.ai/mcp";
 const API_BASE = "https://api.openspeaker.ai";
 
 export const VALID_VOICE_PREFIXES = [
@@ -79,15 +77,11 @@ function probeDurationSec(wavPath) {
 
 function printHelp() {
   console.log(`OpenSpeaker v3 Studio TTS & Dialogue Adapter for explainer-video
-Sign up / top up ($5 = 1,000,000 credits, pay-as-you-go, no monthly subscription):
-  ${OPENSPEAKER_SIGNUP_URL}
-
-MCP Server (Claude Code / Codex / Cursor):
-  claude mcp add --transport http openspeaker ${OPENSPEAKER_MCP_HTTP_URL} --header "Authorization: Bearer $OPENSPEAKER_API_KEY"
-  # or stdio: npx -y openspeaker-mcp
+Sends narration to OpenSpeaker and may use paid credits. Obtain approval for
+the provider, narration, and cost before running. Set OPENSPEAKER_API_KEY
+in your environment; do not share it in chat.
 
 Usage:
-  export OPENSPEAKER_API_KEY="your_api_key_here"
   node core/audio/openspeaker-tts.mjs \\
     --voice-id elevenlabs_nPczCjzI2devNBz1zQrb \\
     --script-file narration.txt \\
@@ -169,7 +163,7 @@ async function runCli() {
   }
   const apiKey = (process.env.OPENSPEAKER_API_KEY || "").trim();
   if (!apiKey) {
-    throw new Error(`Set OPENSPEAKER_API_KEY in the environment first (get an API key at ${OPENSPEAKER_SIGNUP_URL}).`);
+    throw new Error("Set OPENSPEAKER_API_KEY in the environment before running the adapter.");
   }
   if (!opts.outWav) {
     throw new Error("Missing --out-wav <path>");

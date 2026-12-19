@@ -161,15 +161,15 @@ Estetika visual 3D dan motion graphics khas channel explainer terbesar di YouTub
 
 Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
-### 1. Instal melalui agen AI Anda
+### 1. Siapkan mesin lokal dan skill
 
-Kirim pesan ini ke agen Anda:
+Setelah mengikuti pengaturan manual di bawah, minta agen memeriksa mesin lokal:
 
 ```text
-Instal https://github.com/doorlessai/explainer-video — clone repo, jalankan npm install, hubungkan skills/explainer-video, lalu baca SKILL.md.
+Periksa apakah mesin explainer-video di komputer saya siap. Jika belum, tunjukkan langkah pengaturan manual tanpa memasang apa pun atau mengubah pengaturan.
 ```
 
-Atau instal dalam satu perintah melalui [skills.sh](https://skills.sh):
+Untuk menambahkan skill saja, tanpa mesin, jalankan sendiri CLI [skills.sh](https://skills.sh):
 
 ```bash
 npx skills add doorlessai/explainer-video
@@ -192,15 +192,20 @@ Gunakan explainer-video untuk membaca keunggulan utama proyek saya dan buat vide
 <details>
 <summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
 
+Review the engine source and lockfile at a full commit SHA you trust. Run setup yourself, not through the video workflow:
+
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+# Replace this placeholder with the full commit SHA you reviewed.
+REVIEWED_COMMIT="REPLACE_WITH_REVIEWED_COMMIT_SHA"
+git clone --no-checkout https://github.com/doorlessai/explainer-video.git \
+  && cd explainer-video \
+  && git switch --detach "$REVIEWED_COMMIT" \
+  && npm ci --ignore-scripts
+```
 
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
+After setup succeeds, run only the line for your agent if you want to change its local configuration:
 
+```bash
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -210,6 +215,8 @@ ln -s "$PWD/skills/explainer-video" ~/.claude/skills/explainer-video
 # OpenAI Codex / Cursor
 ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 ```
+
+If the skill was installed separately, give the agent the path to the prepared checkout as `EXPLAINER_ROOT`.
 
 </details>
 

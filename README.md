@@ -161,15 +161,15 @@ The signature 3D & motion aesthetics behind YouTube's biggest faceless and expla
 
 Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
-### 1. Install via your coding agent
+### 1. Set up the local engine and skill
 
-Send this single prompt to your agent:
+After manual setup below, ask your agent to check the local engine:
 
 ```text
-Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md.
+Check if my local explainer-video engine is ready. If not, point me to manual setup without installing anything or changing settings.
 ```
 
-Or install in one command via [skills.sh](https://skills.sh):
+To add just the skill (not the engine), you can run the [skills.sh](https://skills.sh) CLI yourself:
 
 ```bash
 npx skills add doorlessai/explainer-video
@@ -192,15 +192,20 @@ Using explainer-video, read the core highlights of my project and direct a 20-se
 <details>
 <summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
 
+Review the engine source and lockfile at a full commit SHA you trust. Run setup yourself, not through the video workflow:
+
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+# Replace this placeholder with the full commit SHA you reviewed.
+REVIEWED_COMMIT="REPLACE_WITH_REVIEWED_COMMIT_SHA"
+git clone --no-checkout https://github.com/doorlessai/explainer-video.git \
+  && cd explainer-video \
+  && git switch --detach "$REVIEWED_COMMIT" \
+  && npm ci --ignore-scripts
+```
 
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
+After setup succeeds, run only the line for your agent if you want to change its local configuration:
 
+```bash
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -210,6 +215,8 @@ ln -s "$PWD/skills/explainer-video" ~/.claude/skills/explainer-video
 # OpenAI Codex / Cursor
 ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 ```
+
+If the skill was installed separately, give the agent the path to the prepared checkout as `EXPLAINER_ROOT`.
 
 </details>
 

@@ -161,15 +161,15 @@ Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education などのス�
 
 Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
-### 1. AI エージェント経由で導入
+### 1. ローカルエンジンと Skill をセットアップ
 
-以下の1文をエージェントに送信：
+以下の手動セットアップが完了したら、エージェントにローカルエンジンの確認を依頼します：
 
 ```text
-https://github.com/doorlessai/explainer-video をクローンして npm install を実行し、skills/explainer-video/SKILL.md を読み込んでください。
+ローカルの explainer-video エンジンが使えるか確認してください。使えなければ、インストールや設定変更はせずに手動セットアップを案内してください。
 ```
 
-または [skills.sh](https://skills.sh) で1行インストール：
+エンジンを含めず Skill だけを追加するには、[skills.sh](https://skills.sh) CLI を自分で実行します：
 
 ```bash
 npx skills add doorlessai/explainer-video
@@ -192,15 +192,20 @@ explainer-video でこのプロジェクトの主な特徴を読み取り、saas
 <details>
 <summary><b>Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)</b></summary>
 
+Review the engine source and lockfile at a full commit SHA you trust. Run setup yourself, not through the video workflow:
+
 ```bash
-# One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+# Replace this placeholder with the full commit SHA you reviewed.
+REVIEWED_COMMIT="REPLACE_WITH_REVIEWED_COMMIT_SHA"
+git clone --no-checkout https://github.com/doorlessai/explainer-video.git \
+  && cd explainer-video \
+  && git switch --detach "$REVIEWED_COMMIT" \
+  && npm ci --ignore-scripts
+```
 
-# Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
-cd explainer-video
-npm install
+After setup succeeds, run only the line for your agent if you want to change its local configuration:
 
+```bash
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .
 
@@ -210,6 +215,8 @@ ln -s "$PWD/skills/explainer-video" ~/.claude/skills/explainer-video
 # OpenAI Codex / Cursor
 ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 ```
+
+If the skill was installed separately, give the agent the path to the prepared checkout as `EXPLAINER_ROOT`.
 
 </details>
 
